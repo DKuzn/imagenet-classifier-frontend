@@ -4,6 +4,10 @@
     flex-direction: column;
 }
 
+.hide {
+    display: none;
+}
+
 #fileChooser {
     opacity: 0;
     visibility: hidden;

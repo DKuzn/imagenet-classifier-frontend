@@ -1,8 +1,9 @@
 <div class="container">
-    <input type="file" id="fileChooser" accept="image/jpeg,image/png" (change)="onFileChange($event)">
-    <img id="imageFile"/>
-    <button mat-raised-button (click)="onButtonChooseFileClick()" [disabled]="isNotAuth()">Open file</button>
-    <button mat-raised-button (click)="onButtonSendImageClick()" [disabled]="isNotAuth()">Upload</button>
+    <div class="video-container" *ngIf="!error">
+        <video #video id="video" [width]="WIDTH" autoplay></video>
+        <canvas [class.hide]="true" #canvas id="canvas" [width]="trackWidth" [height]="trackHeight"></canvas>
+    </div>
+    <button mat-raised-button (click)="captureImage()" [disabled]="isNotAuth()">Upload</button>
     <div id="result" *ngIf="this.result.length > 0">
         <app-prediction 
             *ngFor="let pred of result"
